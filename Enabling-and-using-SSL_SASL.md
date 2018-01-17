@@ -35,5 +35,5 @@ We're likely to create and test our test plan locally. However this may not be t
 Here's what's needed, as a minimum, on each node for jmeter to run:
 * jmeter: either download jmeter directly to each node or distribute it `wget` is your friend
 * pepper-box-1.0.jar: distribute it to each node. `scp` or `rsync` are useful to use
-* the text file with additional security settings, the same one referred to by `ssl.truststore.location`. Note: the location is likely to change on the destination node, if so, edit your test script accordingly 
+* the text file with additional security settings, the same one referred to by `ssl.truststore.location`. Note: the location is likely to change on the destination node, if so, edit your test script accordingly. A text-based editor such as `vi`, `vim`, etc. and knowing how to search for the current value in that editor will help you get the job done.
 * the test script you created. This has a file extension of `.jmx`
