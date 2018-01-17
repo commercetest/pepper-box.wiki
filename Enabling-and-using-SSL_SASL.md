@@ -29,3 +29,11 @@ The rest of the parameters are to configure SSL:
 * `ssl.truststore.type` needs to be configured appropriately. Here we set it to `JKS` which represents a [Java KeyStore](https://en.wikipedia.org/wiki/Keystore).
 ## Notes: if you're not using SASL_SSL
 The parameters and default values are included in the PepperBox Sampler, however they're only used if `security.protocol` is set to `SASL_SSL`. AFAIK There is limited scope to optionally add parameters automatically depending on what else is configured, I think is a feature or limitation of the current way the Sampler is implemented. Perhaps it'd be worth developing a better GUI or creating a set of Samplers? (similar to the way pepper-box has two Configuration objects).
+# Deploying jmeter, the test and pepper-box to load generators
+We're likely to create and test our test plan locally. However this may not be the best place to run the actual tests. Often these are run from a dedicated node (or set of nodes) that are proximate (near) to kafka. These notes will help you deploy the software and test script.
+## Key ingredients
+Here's what's needed, as a minimum, on each node for jmeter to run:
+* jmeter: either download jmeter directly to each node or distribute it `wget` is your friend
+* pepper-box-1.0.jar: distribute it to each node. `scp` or `rsync` are useful to use
+* the text file with additional security settings, the same one referred to by `ssl.truststore.location`. Note: the location is likely to change on the destination node, if so, edit your test script accordingly 
+* the test script you created. This has a file extension of `.jmx`
