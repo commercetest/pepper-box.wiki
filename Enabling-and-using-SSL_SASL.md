@@ -37,3 +37,21 @@ Here's what's needed, as a minimum, on each node for jmeter to run:
 * pepper-box-1.0.jar: distribute it to each node. `scp` or `rsync` are useful to use
 * the text file with additional security settings, the same one referred to by `ssl.truststore.location`. Note: the location is likely to change on the destination node, if so, edit your test script accordingly. A text-based editor such as `vi`, `vim`, etc. and knowing how to search for the current value in that editor will help you get the job done.
 * the test script you created. This has a file extension of `.jmx`
+
+On the target machine (using ssh or a direct console, etc)
+```
+hostname      # Check we're on the machine we intend to use
+cd            # go to the user's home folder, pick another location if you prefer
+wget https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-3.2.tgz
+tar xvf apache-jmeter-3.2.tgz
+cd apache-jmeter-3.2
+ls -l lib/ext # there should be various jar files, not pepper-box yet
+```
+In a separate session, transfer the pepper-box jar and the test script, then:
+```
+cd ~/apache-jmeter-3.2  # key if you've reconnected at this point
+ls -l lib/ext # there should be various jar files, INCLUDING pepper-box
+ls -lart      # there should be the jmx test script file (it's a text file and editable)
+export PATH=`pwd`/bin:$PATH   # Add the jmeter executable's folder to the PATH
+jmeter --nongui --testfile Kafka_DoLittle32.jmx    # NB: Replace the last item with the test script's name
+```
