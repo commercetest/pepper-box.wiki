@@ -2,7 +2,9 @@
 Pepper-box's [README](https://github.com/commercetest/pepper-box/blob/master/README.md) provides the context for this wiki page i.e. please follow the instructions there to build and add pepper-box to jmeter.
 
 ## Notes & Advice 
-I built the code for jmeter version 3.2 (which uses log4j) and kafka 0.10.2.1 (as I experienced runtime issues when I tried building for 0.11). I hope we'll be able to build, deploy and run pepper-box for recent and current releases of both jmeter and kafka, for now if you use the same settings I did you may avoid some problems. Once you have a working environment then it's easier and more fruitful to explore using newer releases. Check the kafka Apache release notes for and (in-)compatibility issues.
+I built the code for jmeter version 3.2 (which uses log4j) and kafka 0.10.2.1 (as I experienced runtime issues when I tried building for 0.11). The key command is simply: `mvn clean package` as this uses the default values specified in the `pom.xml` file that match these versions. It also runs the tests which should all pass. If not, it's worth investigating why not and fixing the causes.
+
+I hope we'll be able to build, deploy and run pepper-box for recent and current releases of both jmeter and kafka, for now if you use the same settings I did you may avoid some problems. Once you have a working environment then it's easier and more fruitful to explore using newer releases. Check the kafka Apache release notes for and (in-)compatibility issues.
 
 # Summary of steps
 * [Download](https://archive.apache.org/dist/jmeter/binaries/) and unpack apache jmeter 3.2 (if necessary) `tar xvf apache-jmeter3.2.tar`
