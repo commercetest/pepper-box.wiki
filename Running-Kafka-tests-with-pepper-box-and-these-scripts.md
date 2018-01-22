@@ -10,11 +10,20 @@ There are various ingredients that need to be combined for the tests to run and 
 * Somewhere to run higher volume tests e.g. on AWS where jmeter is run from the command-line rather than interactively.
 
 # Configuration settings
-## On command-line parameters
-Use `jmeter -Jthreadz=7` not `jmeter -Dthreadz=7` if you want the scripts to also be able to access the values specified at the command-line.
-In configuration pages (i.e. presented in JMeter's GUI where the user is able to specify User Defined Values, etc) the syntax to access either of these command-line parameters is: `${__P(threadz, 5)}` The `5` is a default parameter that'd be used if jmeter doesn't find the specified parameter.
+See https://github.com/commercetest/pepper-box/wiki/Enabling-and-using-SSL_SASL for general information on how to enable the various settings for SASL_SSL and on deployment. 
 
 ## The interactions between the code
 The consumer script has been written to share various common settings with the producer. These include the topic name and various security configuration details. NB: Currently (22 Jan 2018) the code isn't fully integrated. See https://github.com/commercetest/pepper-box/issues/7 and check the rest of the issues https://github.com/commercetest/pepper-box/issues for the latest details and plans.
+## Using the Consumer script
+The script is in this project's `src/groovyscripts` folder. I suggest you copy this into a folder that's local to where you'll run jmeter e.g. in a folder called `./groovyscripts`. This script will need adding to your Test Plan in jmeter. Typically you're likely to do so by creating a new Thread Group and adding a new JSR223 Sampler. Add the filename in the `File Name` section. Alternatively you could copy the script's contents into the Script section. There's a useful 3-part article at https://jmetervn.com/ and particularly part 3 https://jmetervn.com/2017/01/13/jsr223-with-groovy-variables-part-3/ 
+## Configuring the Thread Groups
+There are several ways to provide configuration details...
+1. They can be hand-coded per Sampler
+1. They can be added as User Defined Variables and then referenced in each Sampler
+1. They can be configured using command-line parameters and again referenced in each Sampler
+I recommend the last of these options if you're aiming to run batches of tests with different configurations such as the number of concurrent threads.
+### On command-line parameters
+Use `jmeter -Jthreadz=7` not `jmeter -Dthreadz=7` if you want the scripts to also be able to access the values specified at the command-line.
+In configuration pages (i.e. presented in JMeter's GUI where the user is able to specify User Defined Values, etc) the syntax to access either of these command-line parameters is: `${__P(threadz, 5)}` The `5` is a default parameter that'd be used if jmeter doesn't find the specified parameter.
 
 **To be continued...**
