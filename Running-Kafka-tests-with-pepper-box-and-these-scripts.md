@@ -11,7 +11,6 @@ There are various ingredients that need to be combined for the tests to run and 
 
 # Configuration settings
 See https://github.com/commercetest/pepper-box/wiki/Enabling-and-using-SSL_SASL for general information on how to enable the various settings for SASL_SSL and on deployment. 
-
 ## The interactions between the code
 The consumer script has been written to share various common settings with the producer. These include the topic name and various security configuration details. NB: Currently (22 Jan 2018) the code isn't fully integrated. See https://github.com/commercetest/pepper-box/issues/7 and check the rest of the issues https://github.com/commercetest/pepper-box/issues for the latest details and plans.
 ## Using the Consumer script
@@ -26,5 +25,19 @@ I recommend the last of these options if you're aiming to run batches of tests w
 Use `jmeter -Jthreadz=7` not `jmeter -Dthreadz=7` if you want the scripts to also be able to access the values specified at the command-line.
 In configuration pages (i.e. presented in JMeter's GUI where the user is able to specify User Defined Values, etc) the syntax to access either of these command-line parameters is: `${__P(threadz, 5)}` The `5` is a default parameter that'd be used if jmeter doesn't find the specified parameter.
 # Screenshots
+![Screenshot of the possible set of user-defined variables](https://github.com/commercetest/pepper-box/wiki/images/UserDefinedVariables.png)
+Example of the relevant User Defined Variables
+
+![Configuring pepper-box's Plain Text generator for approximately 500 bytes](https://github.com/commercetest/pepper-box/wiki/images/PepperBoxPlainTextShortConfiguration.png)
+Example of configuring pepper-box's plain text message generator
+
+![Java Request configured to use pepper-box](https://github.com/commercetest/pepper-box/wiki/images/JavaRequestPartConfiguration.png)
+Java Request configured to use pepper-box
+
+![Example configuring the Kafka Producer](https://github.com/commercetest/pepper-box/wiki/images/KafkaProducersConfiguration.png)
+Example configuring the Kafka Producer
+
+![Example configuring the Kafka Consumer](https://github.com/commercetest/pepper-box/wiki/images/KafkaConsumersConfiguration.png)
+Example configuring the Kafka Consumer
 
 **To be continued...**
