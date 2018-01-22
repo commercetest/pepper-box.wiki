@@ -25,5 +25,6 @@ I recommend the last of these options if you're aiming to run batches of tests w
 ### On command-line parameters
 Use `jmeter -Jthreadz=7` not `jmeter -Dthreadz=7` if you want the scripts to also be able to access the values specified at the command-line.
 In configuration pages (i.e. presented in JMeter's GUI where the user is able to specify User Defined Values, etc) the syntax to access either of these command-line parameters is: `${__P(threadz, 5)}` The `5` is a default parameter that'd be used if jmeter doesn't find the specified parameter.
+# Screenshots
 
 **To be continued...**
