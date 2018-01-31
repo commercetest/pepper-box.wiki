@@ -49,6 +49,13 @@ awk '{
 ```
 Sort these results to work out which messages get received
 `sort -k1,1 -k2,2n file.txt` (actually something similar but not the same)
- https://stackoverflow.com/questions/36264347/sort-according-to-second-column-numerically-and-first-alphabetically Perhaps we need to specify —from-beginning somehow? Check auto-commit settings!
+ https://stackoverflow.com/questions/36264347/sort-according-to-second-column-numerically-and-first-alphabetically 
 
-
+When we group responses into time intervals we can use a technique described in https://unix.stackexchange.com/questions/247548/awk-print-out-file-with-a-row-number to replace the first column (the unix time) with the intervals as relative times e.g. 
+```
+10 56
+20 121
+30 135
+...
+600 18
+```
