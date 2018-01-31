@@ -31,5 +31,24 @@ For latency, the `consumerLag` column is key although other columns may be usefu
 # Code snippets
 Here are various code snippets to help with the processing of the results data. Often there are useful materials and discussions elsewhere online, we've added links to several we've found helpful in the hope they'll help you too.
 
+- Combine all the results files, sort them, check for contiguity. Beware of sort treating the value as text rather than an number.
+- (print the headings) `awk -F "," '!/[0-9]+/ {print $5}' results-0.csv | more`
+- (print the offsets) `awk -F "," '/[0-9]+/ {print $5}' results-0.csv | more` (see http://tuxgraphics.org/~guido/scripts/awk-one-liner.html)
+- process all the results files and write the output to a common file
+- sort this file numerically and write to a sorted results file `sort -n file > …` https://stackoverflow.com/questions/4856030/linux-command-sort-according-to-fields-numerical-value
+- check for contiguous values, report dups or gaps `awk 'NR-1{if($1!=(_+1))print _}{_=$1}'` file https://www.unix.com/shell-programming-and-scripting/155491-need-find-gap-sequence-numbers.html  The answer here also looks excellent and is well explained https://stackoverflow.com/questions/15867557/finding-gaps-sequential-numbers
+- count how many of each messageId there is
+// The following a modified version of an answer in https://stackoverflow.com/questions/10286522/group-by-sum-from-shell since I only want to count the occurrence, there’s no value to add together.
+```
+awk '{             
+    arr[$1]+=1
+   }
+   END {
+     for (key in arr) printf("%s\t%s\n", key, arr[key])
+   }' sorted_results
+```
+Sort these results to work out which messages get received
+`sort -k1,1 -k2,2n file.txt` (actually something similar but not the same)
+ https://stackoverflow.com/questions/36264347/sort-according-to-second-column-numerically-and-first-alphabetically Perhaps we need to specify —from-beginning somehow? Check auto-commit settings!
 
 
