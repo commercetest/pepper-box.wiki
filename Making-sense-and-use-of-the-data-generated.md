@@ -21,7 +21,16 @@ There are some assumptions here, including:
 # Some ways to analyse the results data
 There are numerous ways to analyse the data. We'll start with throughput and latency.
 
+For throughput in messages per interval the logs have sufficient data to process directly, for throughput in bytes the size of the message is also required. This is easy to approximate based on the configuration of the test, for greater accuracy the consumer can be modified to calculate the size of each message it processes. 
+
+Often people want to see and consider aggregate values such as messages per second. The times in the results files are in milli-seconds so it's possible to aggregate them into larger intervals.
+
+It's practical to calculate the rate messages were created (using the `messageGenerated` column) and/or the rate they were received and processed (using the `batchReceived` column). 
+
+For latency, the `consumerLag` column is key although other columns may be useful e.g. to see if the lag varies during a test e.g. is the consumer able to read faster than the producer produced & sent messages, or vice-versa? Does this vary during a test & if so, when and why?
 # Code snippets
 Here are various code snippets to help with the processing of the results data. Often there are useful materials and discussions elsewhere online, we've added links to several we've found helpful in the hope they'll help you too.
+
+
 
 
