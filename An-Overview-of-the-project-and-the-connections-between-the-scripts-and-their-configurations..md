@@ -1,4 +1,7 @@
 # Introduction
+We aim to make the tests relatively easy to configure and run. To do so we use various features and utilities integrated in jmeter. This were confusing for us and might also be confusing for you, so we'd like to explain how the configuration works and how jmeter then uses the information provided by you (or the defaults incorporated in this codebase) so you can use what we've created effectively, reliably and consistently.
+
+# The main components
 Here's how to run the test scripts so that we can test the performance of Kafka when producing and consuming messages. This wiki page aims to show the connections between the code, and at least one way to configure various parameters.
 # Key ingredients
 There are various ingredients that need to be combined for the tests to run and work together. These include:
@@ -9,6 +12,17 @@ There are various ingredients that need to be combined for the tests to run and 
 * A machine to develop the Test Plan and test it can interact with the kafka system,
 * Somewhere to run higher volume tests e.g. on AWS where jmeter is run from the command-line rather than interactively.
 
+# Where to configure settings you're likely to change frequently.
+We have designed the project to use a `user.properties` file, such as https://github.com/commercetest/pepper-box/blob/master/user.properties 
+
+TODO add note of the extra optional property `topic.prefix`
+
+# Where to configure parameters seldom revised
+This project extends https://github.com/GSLabDev/pepper-box and in turn that's inspired by an earlier project https://github.com/BrightTag/kafkameter using an approach described in the following blog post http://codyaray.com/2014/07/custom-jmeter-samplers-and-config-elements  
+
+# Where to configure parameters not currently supported in this project
+In short, you can add additional configuration parameters either directly in the source code or add support for them in one or more of the existing configuration mechanisms.
+ 
 # Configuration settings
 See https://github.com/commercetest/pepper-box/wiki/Enabling-and-using-SSL_SASL for general information on how to enable the various settings for SASL_SSL and on deployment. 
 ## The interactions between the code
