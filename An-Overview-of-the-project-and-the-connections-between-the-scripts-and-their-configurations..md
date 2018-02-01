@@ -39,7 +39,7 @@ I recommend the last of these options if you're aiming to run batches of tests w
 Use `jmeter -Jthreadz=7` not `jmeter -Dthreadz=7` if you want the scripts to also be able to access the values specified at the command-line.
 In configuration pages (i.e. presented in JMeter's GUI where the user is able to specify User Defined Values, etc) the syntax to access either of these command-line parameters is: `${__P(threadz, 5)}` The `5` is a default parameter that'd be used if jmeter doesn't find the specified parameter.
 
-There's a useful stackoverflow topic on using command-line parameters to configure jmeter tests https://stackoverflow.com/questions/14317715/jmeter-changing-user-defined-variables-from-command-line
+There's a useful stackoverflow topic on using command-line parameters to configure jmeter tests https://stackoverflow.com/questions/14317715/jmeter-changing-user-defined-variables-from-command-line and a useful guide that you can follow along to learn more about jmeter and the various ways properties can be configured https://www.blazemeter.com/blog/apache-jmeter-properties-customization
 # Screenshots
 ![Screenshot of the possible set of user-defined variables](https://github.com/commercetest/pepper-box/wiki/images/UserDefinedVariables.png)
 Example of the relevant User Defined Variables
