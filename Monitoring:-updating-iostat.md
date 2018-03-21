@@ -8,6 +8,9 @@ Here's a command-line snippet that can be used to checkout, prepare, build and i
 cd
 git clone https://github.com/sysstat/sysstat.git
 cd sysstat
+```
+The following are needed on older distros. 
+```
 sudo rpm --import http://linuxsoft.cern.ch/cern/slc6X/x86_64/RPM-GPG-KEY-cern
 sudo wget -O /etc/yum.repos.d/slc6-devtoolset.repo http://linuxsoft.cern.ch/cern/devtoolset/slc6-devtoolset.repo
 ```
