@@ -38,3 +38,5 @@ iostat -t -o JSON
 ```
 
 Note: you may need to disconnect and reconnect to the instance for `iostat` to be updated for your terminal (ssh) session.
+
+Thank you to the following gist that enabled me to install a newer gcc than the default package on Centos 6.9 https://gist.github.com/stephenturner/e3bc5cfacc2dc67eca8b
