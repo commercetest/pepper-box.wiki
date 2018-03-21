@@ -19,3 +19,4 @@ To help reduce the likelihood of invalidating tests we can run various checks an
 
 # Further reading
 * Quality Engineering Using Robust Design, by Madhav S. Phadke. The author introduces ways to use and analyse tests which involve many factors.  
+* A 3 part series with tips and advice on applying a performance reporting / performance engineering approach. The series focuses on jmeter and web rather than generic processes or Kafka so expect to adapt the advice and approach. [Part 1 of the articles](https://www.blazemeter.com/blog/testing-making-your-performance-engineering-more-efficient-part-1)
