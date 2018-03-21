@@ -10,9 +10,18 @@ git clone https://github.com/sysstat/sysstat.git
 cd sysstat
 sudo rpm --import http://linuxsoft.cern.ch/cern/slc6X/x86_64/RPM-GPG-KEY-cern
 sudo wget -O /etc/yum.repos.d/slc6-devtoolset.repo http://linuxsoft.cern.ch/cern/devtoolset/slc6-devtoolset.repo
+```
 
+```
 sudo yum install devtoolset-2 -y && scl enable devtoolset-2 bash
+````
+or on newer linux distributions e.g. Amazon Linux 2
+```
+sudo yum install gcc
+```
 
+Then we can build, install and test the new version is installed OK
+```
 ./configure
 make 
 sudo make install
@@ -21,3 +30,5 @@ sudo make install
 iostat -t -o JSON
 
 ```
+
+Note: you may need to disconnect and reconnect to the instance for `iostat` to be updated for your terminal (ssh) session.
