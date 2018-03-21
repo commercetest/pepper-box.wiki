@@ -3,7 +3,10 @@ As part of monitoring the test environment we'd like to use `iostat` and be able
 Here's a command-line snippet that can be used to checkout, prepare, build and install `iostat`. You may need to revise this especially if you're reading this months or even years later than I wrote this.
 
 ```
-# Installing the current iostat
+# If necessary, install git
+sudo yum install -y git
+
+# Clone the package containing iostat from it's home on github
 
 cd
 git clone https://github.com/sysstat/sysstat.git
